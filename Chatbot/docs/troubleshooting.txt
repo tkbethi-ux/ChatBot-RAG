@@ -1,0 +1,19 @@
+Troubleshooting Guide
+
+Login Issues:
+- If login fails with "Invalid credentials", verify the username and password.
+- If login fails with "Account locked", wait 15 minutes before trying again.
+- If login fails after a recent upgrade, clear the browser cache and cookies.
+
+Password Reset Issues:
+- If the reset link is expired, request a new password reset.
+- Password reset links are valid for 30 minutes only.
+
+Performance Issues:
+- If the application is slow, check network connectivity first.
+- High response times may occur during peak usage hours.
+- Restart the application service if performance degradation persists.
+
+Browser Compatibility:
+- The application works best with the latest versions of Chrome, Edge, and Firefox.
+- Internet Explorer is not supported.

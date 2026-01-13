@@ -1,0 +1,19 @@
+Support Playbook
+
+When a user reports login problems:
+1. Ask when the issue started.
+2. Ask if there was a recent upgrade.
+3. Check if the account is locked.
+4. Ask the user to clear browser cache.
+5. If unresolved, collect authentication logs.
+
+When a user reports performance issues:
+1. Ask which page is slow.
+2. Ask the time of occurrence.
+3. Check system load metrics.
+4. Restart services if needed.
+
+When a user reports missing emails:
+1. Verify the user's email address.
+2. Ask the user to check spam folder.
+3. Inform the user about possible email delays.

@@ -1,0 +1,7 @@
+Administrative Notes (Internal)
+
+- The authentication service must be restarted after configuration changes.
+- Password reset emails are sent by the notification service.
+- Account lock duration is controlled by the setting AUTH_LOCK_MINUTES (default: 15).
+- Maximum login attempts are controlled by AUTH_MAX_ATTEMPTS (default: 5).
+- Upload size limits are enforced at the gateway layer.

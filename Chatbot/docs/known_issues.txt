@@ -1,0 +1,13 @@
+Known Issues and Workarounds
+
+Issue: Users cannot log in immediately after upgrading to version 3.2
+Cause: Cached authentication tokens from the previous version.
+Workaround: Clear browser cache and restart the authentication service.
+
+Issue: Email notifications are delayed
+Cause: External email provider throttling.
+Workaround: Emails may take up to 10 minutes to arrive during peak hours.
+
+Issue: File upload fails for files larger than 100 MB
+Cause: Server-side upload size limit.
+Workaround: Compress the file or split it into smaller files.

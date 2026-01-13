@@ -1,0 +1,135 @@
+﻿<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Support Chat Bot</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app">
+        <header>
+            <b>Support Chat Bot</b>
+            <span class="status" id="status">Loading…</span>
+
+            <div class="header-actions">
+                <button id="refresh" class="smallBtn" type="button">Refresh</button>
+                <button id="clear" class="smallBtn" type="button">Clear</button>
+            </div>
+        </header>
+
+
+        <div class="chat" id="chat"></div>
+        <div class="typing" id="typing" style="display:none;">Bot is typing…</div>
+        <div class="error" id="error"></div>
+
+        <footer>
+            <textarea id="q" placeholder="Type your message…"></textarea>
+            <button id="send">Send</button>
+        </footer>
+    </div>
+
+    <script>
+        const chat = document.getElementById('chat');
+        const statusEl = document.getElementById('status');
+        const typingEl = document.getElementById('typing');
+        const errorEl = document.getElementById('error');
+        const input = document.getElementById('q');
+        const sendBtn = document.getElementById('send');
+
+        const refreshBtn = document.getElementById('refresh');
+        const clearBtn = document.getElementById('clear');
+
+        function addMessage(role, text, sources) {
+            const row = document.createElement('div');
+            row.className = 'row ' + role;
+
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            bubble.textContent = text;
+
+            row.appendChild(bubble);
+            chat.appendChild(row);
+
+            if (role === 'bot' && sources && sources.length > 0) {
+                const src = document.createElement('div');
+                src.className = 'sources';
+                src.innerHTML =
+                    '<b>Sources:</b><br>' +
+                    sources.map(s => `• ${s.file} (part ${s.part})`).join('<br>');
+                chat.appendChild(src);
+            }
+
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        refreshBtn.addEventListener('click', loadStatus);
+
+        clearBtn.addEventListener('click', () => {
+            chat.innerHTML = '';
+            errorEl.textContent = '';
+            input.value = '';
+            input.focus();
+        });
+
+        async function loadStatus() {
+            try {
+                const r = await fetch('/status');
+                const d = await r.json();
+                statusEl.textContent = d.isIndexReady
+                    ? `Ready (${d.chunks} chunks)`
+                    : `Loading… ${d.indexStatus}`;
+            } catch {
+                statusEl.textContent = 'Status unavailable';
+            }
+        }
+
+        async function sendMessage() {
+            errorEl.textContent = '';
+            const question = input.value.trim();
+            if (!question) return;
+
+            addMessage('user', question);
+            input.value = '';
+            input.focus();
+
+            typingEl.style.display = 'block';
+            sendBtn.disabled = true;
+
+            try {
+                const r = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question })
+                });
+
+                if (!r.ok) {
+                    const t = await r.text();
+                    errorEl.textContent = t;
+                } else {
+                    const data = await r.json();
+                    addMessage('bot', data.answer || '(no answer)', data.sources);
+                }
+            } catch {
+                errorEl.textContent = 'Request failed.';
+            } finally {
+                typingEl.style.display = 'none';
+                sendBtn.disabled = false;
+            }
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+
+        input.addEventListener('keydown', e => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        loadStatus();
+        input.focus();
+    </script>
+</body>
+</html>

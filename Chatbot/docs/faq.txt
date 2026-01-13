@@ -1,0 +1,21 @@
+﻿Frequently Asked Questions
+
+Q: How do I reset my password?
+A: To reset your password, go to the login page and click on "Forgot Password".
+   Enter your registered email address. You will receive an email with a password
+   reset link. The link is valid for 30 minutes.
+
+Q: I did not receive the password reset email. What should I do?
+A: Check your spam or junk folder first. If the email is not there, make sure the
+   email address you entered is correct. If the problem continues, contact support.
+
+Q: How many failed login attempts are allowed?
+A: A user account is temporarily locked after 5 consecutive failed login attempts.
+   The lock is automatically removed after 15 minutes.
+
+Q: Can I change my registered email address?
+A: Yes. Go to Account Settings → Profile Information and update your email address.
+   You will be asked to verify the new email.
+
+Q: Does the application support Single Sign-On?
+A: Yes. The application supports Single Sign-On using SAML 2.0 and OpenID Connect.
